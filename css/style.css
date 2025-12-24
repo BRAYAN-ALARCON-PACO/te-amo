@@ -1,0 +1,313 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: black;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* ===== FONDO DE ESTRELLAS PURO CSS ===== */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background-repeat: repeat;
+    z-index: -2;
+}
+
+/* Estrellas pequeñas */
+body::before {
+    background-image:
+        radial-gradient(1px 1px at 20% 30%, white, transparent),
+        radial-gradient(1px 1px at 80% 70%, white, transparent),
+        radial-gradient(1px 1px at 50% 50%, white, transparent),
+        radial-gradient(1px 1px at 10% 90%, white, transparent),
+        radial-gradient(1px 1px at 90% 10%, white, transparent);
+    animation: starsMove 120s linear infinite;
+    opacity: 0.6;
+}
+
+/* ===== CIELO ESTRELLADO REALISTA (PURE CSS) ===== */
+
+body {
+    background: radial-gradient(ellipse at bottom, #05010a 0%, #000 70%);
+}
+
+/* Capa 1: muchas estrellas pequeñas */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(1px 1px at 5% 10%, #fff, transparent),
+        radial-gradient(1px 1px at 15% 80%, #fff, transparent),
+        radial-gradient(1px 1px at 25% 30%, #fff, transparent),
+        radial-gradient(1px 1px at 35% 60%, #fff, transparent),
+        radial-gradient(1px 1px at 45% 20%, #fff, transparent),
+        radial-gradient(1px 1px at 55% 75%, #fff, transparent),
+        radial-gradient(1px 1px at 65% 40%, #fff, transparent),
+        radial-gradient(1px 1px at 75% 90%, #fff, transparent),
+        radial-gradient(1px 1px at 85% 15%, #fff, transparent),
+        radial-gradient(1px 1px at 95% 55%, #fff, transparent);
+    background-size: 200px 200px;
+    animation: starsDrift 120s linear infinite;
+    opacity: 0.6;
+    z-index: -2;
+}
+
+/* Capa 2: estrellas medianas */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(2px 2px at 10% 20%, #fff, transparent),
+        radial-gradient(2px 2px at 30% 70%, #fff, transparent),
+        radial-gradient(2px 2px at 50% 40%, #fff, transparent),
+        radial-gradient(2px 2px at 70% 10%, #fff, transparent),
+        radial-gradient(2px 2px at 90% 80%, #fff, transparent);
+    background-size: 300px 300px;
+    animation: starsDrift 180s linear infinite;
+    opacity: 0.9;
+    z-index: -1;
+}
+
+/* Movimiento lento */
+@keyframes starsDrift {
+    from {
+        transform: translate(0, 0);
+    }
+    to {
+        transform: translate(-100px, -200px);
+    }
+}
+/* Brillo de estrellas */
+@keyframes twinkle {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}
+
+body::before {
+    animation:
+        starsDrift 120s linear infinite,
+        twinkle 6s ease-in-out infinite;
+}
+
+body::after {
+    animation:
+        starsDrift 180s linear infinite,
+        twinkle 9s ease-in-out infinite;
+}
+
+
+/* Secciones */
+section {
+    padding: 80px 20px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 1.5s ease;
+}
+
+section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hero */
+.hero h1 {
+    font-size: 3em;
+    color: #ffb6c1;
+}
+
+.hero p {
+    font-size: 1.3em;
+    margin-top: 20px;
+}
+
+.hint {
+    display: block;
+    margin-top: 30px;
+    color: #ffd1dc;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%,100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* Galería */
+.photos {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.photos img {
+    width: 250px;
+    border-radius: 15px;
+    transition: transform .5s, box-shadow .5s;
+}
+
+.photos img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px pink;
+}
+
+/* Videos */
+video {
+    width: 300px;
+    margin: 15px;
+    border-radius: 15px;
+}
+
+/* Rosas */
+.roses {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 40px 0;
+}
+
+.rose {
+    width: 70px;
+    height: 70px;
+    background: radial-gradient(circle, #ff5f7e, #b3003b);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    animation: flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    50% { transform: translateY(-25px) rotate(-45deg); }
+}
+
+/* Corazones */
+.corazon {
+    position: fixed;
+    bottom: -20px;
+    font-size: 24px;
+    animation: subir linear forwards;
+    z-index: 999;
+}
+
+@keyframes subir {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* Mensajes */
+.mensaje-amor {
+    position: fixed;
+    color: #ffd1dc;
+    animation: msg 2s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes msg {
+    0% { opacity: 0; transform: translateY(0); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-40px); }
+}
+
+/* Footer */
+footer {
+    padding: 30px;
+    color: #ffb6c1;
+}
+/* ===== RAMO DE ROSAS REALISTAS (SVG) ===== */
+
+.bouquet {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 50px;
+    margin-top: 60px;
+    animation: bouquetMove 6s ease-in-out infinite;
+}
+
+@keyframes bouquetMove {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.rose-svg {
+    width: 140px;
+    animation: sway 5s ease-in-out infinite;
+}
+
+.rose-svg.big {
+    width: 170px;
+    animation-delay: 1s;
+}
+
+@keyframes sway {
+    0%,100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+}
+
+/* Pétalos */
+.rose-svg .flower path {
+    fill: radial-gradient(circle at top, #ff9bb0, #b3003b);
+    filter: drop-shadow(0 0 12px rgba(255, 120, 150, 0.6));
+}
+
+/* Centro */
+.rose-svg .flower circle {
+    fill: #ffd1dc;
+}
+
+/* Tallo */
+.rose-svg rect {
+    fill: linear-gradient(#3cb371, #145a32);
+}
+
+/* Hojas */
+.rose-svg path:not(.flower path) {
+    fill: #2e8b57;
+}
+
+/* Brillo romántico */
+.rose-svg {
+    filter: drop-shadow(0 0 20px rgba(255, 120, 160, 0.5));
+}/* ===== BOTÓN DE MÚSICA (CENTRADO Y MOBILE) ===== */
+
+#music-btn {
+    margin-top: 35px;
+    padding: 16px 28px;
+    font-size: 1.1em;
+    color: #fff;
+    background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(255, 105, 135, 0.6);
+    animation: pulseBtn 2s infinite;
+}
+
+#music-btn:hover {
+    transform: scale(1.05);
+}
+
+@keyframes pulseBtn {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(255, 105, 135, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(255, 105, 135, 0.9);
+    }
+}
